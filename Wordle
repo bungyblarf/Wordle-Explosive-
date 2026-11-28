@@ -1,0 +1,16 @@
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          D=$(date -u -d "yesterday" +%F)
+          J=$(curl -s https://www.nytimes.com/svc/wordle/v2/$D.json)
+          N=$(echo "$J" | jq -r '.days_since_launch')
+          W=$(echo "$J" | jq -r '.solution | ascii_upcase')
+          curl -H "Content-Type: application/json" \
+            -d "{\"embeds\":[{\"title\":\"Yesterday's Wordle #$N\",\"description\":\"The answer was **$W**\",\"color\":6724044}]}" \
+            ${{ secrets.WORDLE_WEBHOOK }}
