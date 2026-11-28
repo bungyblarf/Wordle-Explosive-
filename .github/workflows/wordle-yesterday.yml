@@ -1,3 +1,4 @@
+name: Wordle Yesterday
 on:
   schedule:
     - cron: "0 6 * * *"
@@ -12,5 +13,5 @@ jobs:
           N=$(echo "$J" | jq -r '.days_since_launch')
           W=$(echo "$J" | jq -r '.solution | ascii_upcase')
           curl -H "Content-Type: application/json" \
-            -d "{\"embeds\":[{\"title\":\"Yesterday's Wordle #$N\",\"description\":\"The answer was **$W**\",\"color\":6724044}]}" \
+            -d "{\"embeds\":[{\"title\":\"Yesterday's Wordle #$N: $W\",\"description\":\"Wordle Bomb 💣\",\"color\":6724044}]}" \
             ${{ secrets.WORDLE_WEBHOOK }}
